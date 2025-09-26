@@ -39,7 +39,7 @@ export const LinkedList = () => {
 
   // returns the first node in the list
   const head = () => {
-    return headNode.value;
+    return headNode ? headNode.value : null;
   };
 
   // returns the last node in the list
@@ -62,7 +62,7 @@ export const LinkedList = () => {
       current = current.nextNode;
       count++;
     }
-    return current.value;
+    return current ? current.value : null;
   };
 
   // removes the last element from the list
@@ -118,6 +118,45 @@ export const LinkedList = () => {
     return string + "null";
   };
 
+  //inserts a new node with the provided value at the given index
+  const insertAt = (value, index) => {
+    if (index === 0) {
+      prepend(value);
+      return;
+    }
+    const newNode = Node(value);
+    let count = 0;
+    let current = headNode;
+    while (current !== null && count < index - 1) {
+      current = current.nextNode;
+      count++;
+    }
+    if (current === null) {
+      append(value);
+      return;
+    }
+    newNode.nextNode = current.nextNode;
+    current.nextNode = newNode;
+  };
+
+  // removes the node at the given index
+  const removeAt = (index) => {
+    if (index === 0 && headNode !== null) {
+      headNode = headNode.nextNode;
+      return;
+    }
+    let count = 0;
+    let current = headNode;
+    while (current !== null && count < index - 1) {
+      current = current.nextNode;
+      count++;
+    }
+    if (current === null || current.nextNode === null) {
+      return;
+    }
+    current.nextNode = current.nextNode.nextNode;
+  };
+
   return {
     append,
     prepend,
@@ -129,5 +168,7 @@ export const LinkedList = () => {
     contains,
     find,
     toString,
+    insertAt,
+    removeAt,
   };
 };

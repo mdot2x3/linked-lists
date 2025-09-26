@@ -27,3 +27,9 @@ console.log(list.toString());
 
 // console.log(list.prepend("ferret"));
 // console.log(list.toString());
+
+// console.log(list.insertAt("lizard", 1));
+// console.log(list.toString());
+
+// console.log(list.removeAt(2));
+// console.log(list.toString());
